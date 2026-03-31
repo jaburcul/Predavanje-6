@@ -5,7 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Predavanje 6</title>
 </head>
+<style>
+    .can-drive {
+        color: green;
+    }
+    .cannot-drive {
+        color: red;
+    }
+</style>
 <body>
-    
+    <p id="demo">Hello</p>
+    <script>
+        const person = {
+            name: "John",
+            age: 30,
+            city: "New York"
+        };
+
+        document.getElementById("demo").innerHTML = person.name + " is " + person.age + " years old and lives in " + person.city + ".";
+        
+        const jsonString = JSON.stringify(person);
+        document.getElementById("demo").innerHTML += jsonString;
+
+        const cars = [
+            { "name": "Ford", "model": "Mustang" },
+            { "name": "BMW", "model": "320" },
+            { "name": "Fiat", "model": "500" }
+        ];
+        let text = "";
+        for (let i = 0; i < cars.length; i++) {
+            text += cars[i].name + ": " + cars[i].model + "<br>";
+                text += cars[i].models[j] + " ";
+            }
+        document.getElementById("cars-demo").innerHTML = text;
+
+        let age = 18;
+        let canDrive = (age >= 18) ? "Yes" : "No";
+
+        if (canDrive === "Yes") {
+            document.getElementById("person-demo").className = "can-drive";
+           permission = "You can drive.";
+        }
+        else {
+            document.getElementById("person-demo").className = "cannot-drive";
+           permission = "You cannot drive.";
+        }
+        document.getElementById("person-demo").innerHTML = permission;
+    </script>
 </body>
 </html>
